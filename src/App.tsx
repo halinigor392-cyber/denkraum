@@ -131,45 +131,59 @@ export default function App() {
             {activePage === 'grammar' && <Grammar />}
 
             {activePage === 'vocabulary' && (
-              <div className="dashboard-content">
-                <section className="grammar-heading">
-                  <span className="grammar-eyebrow">
-                    LEARNING / ENGLISH
-                  </span>
-                  <h2>Словарь</h2>
-                  <p>
-                    Изучение английских слов, визуальные карточки
-                    и примеры употребления.
-                  </p>
+              <div className="dashboard-content feature-page">
+                <section className="feature-hero">
+                  <span className="grammar-eyebrow">LEARNING / ENGLISH</span>
+                  <h1>Словарь<span>.</span></h1>
+                  <p>Персональная библиотека английской лексики: слова, выражения, произношение и контекст.</p>
                 </section>
+                <section className="feature-panel">
+                  <div className="feature-panel-index">01 / VOCABULARY</div>
+                  <div>
+                    <h2>Словарный тренажёр готовится</h2>
+                    <p>Здесь появятся тематические карточки, примеры употребления и система повторения изученных слов.</p>
+                  </div>
+                  <span className="feature-status">В разработке</span>
+                </section>
+                <button className="feature-link" type="button" onClick={() => handleNavigate('grammar')}>Перейти к грамматике <span>↗</span></button>
               </div>
             )}
 
             {activePage === 'practice' && (
-              <div className="dashboard-content">
-                <section className="grammar-heading">
-                  <span className="grammar-eyebrow">
-                    LEARNING / ENGLISH
-                  </span>
-                  <h2>Практика</h2>
-                  <p>
-                    Упражнения для закрепления знаний английского языка.
-                  </p>
+              <div className="dashboard-content feature-page">
+                <section className="feature-hero">
+                  <span className="grammar-eyebrow">LEARNING / ENGLISH</span>
+                  <h1>Практика<span>.</span></h1>
+                  <p>Применяй знания на практике и постепенно развивай все языковые навыки.</p>
                 </section>
+                <section className="feature-panel">
+                  <div className="feature-panel-index">02 / PRACTICE</div>
+                  <div>
+                    <h2>Тренажёр упражнений готовится</h2>
+                    <p>Раздел будет объединять грамматические задания, чтение, аудирование, письмо и разговорную практику.</p>
+                  </div>
+                  <span className="feature-status">В разработке</span>
+                </section>
+                <button className="feature-link" type="button" onClick={() => handleNavigate('grammar')}>Перейти к грамматике <span>↗</span></button>
               </div>
             )}
 
             {activePage === 'progress' && (
-              <div className="dashboard-content">
-                <section className="grammar-heading">
-                  <span className="grammar-eyebrow">
-                    LEARNING / ANALYTICS
-                  </span>
-                  <h2>Мой прогресс</h2>
-                  <p>
-                    История обучения и результаты занятий.
-                  </p>
+              <div className="dashboard-content feature-page">
+                <section className="feature-hero">
+                  <span className="grammar-eyebrow">LEARNING / ANALYTICS</span>
+                  <h1>Мой прогресс<span>.</span></h1>
+                  <p>История обучения, результаты занятий и динамика освоения английского языка.</p>
                 </section>
+                <section className="feature-panel">
+                  <div className="feature-panel-index">03 / ANALYTICS</div>
+                  <div>
+                    <h2>Аналитика обучения готовится</h2>
+                    <p>Здесь будут отображаться завершённые уроки, результаты упражнений, сильные стороны и темы для повторения.</p>
+                  </div>
+                  <span className="feature-status">В разработке</span>
+                </section>
+                <button className="feature-link" type="button" onClick={() => handleNavigate('dashboard')}>Вернуться на главную <span>↗</span></button>
               </div>
             )}
           </>
