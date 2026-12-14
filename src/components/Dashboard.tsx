@@ -365,7 +365,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
               <div className="dk-program-title"><div><span className="dk-eyebrow">LEARNING PROGRAM</span><h3>{program.title}</h3>{program.description && <p>{program.description}</p>}</div><span className="dk-program-arrow">↗</span></div>
               {(program.learning_levels ?? []).length === 0 && <div className="dk-message">В этой программе пока нет доступных уровней.</div>}
               <div className="dk-level-grid">
-                {(program.learning_levels ?? []).map((level, index) => {
+                {(program.learning_levels ?? []).map((level) => {
                   const modules = level.learning_modules ?? []
                   const topicCount = modules.reduce((count, module) => count + (module.learning_topics?.length ?? 0), 0)
                   return <button type="button" className="dk-level-card" key={level.id} onClick={() => onNavigate('grammar')}>
@@ -382,7 +382,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
         <section className="dk-section">
           <div className="dk-section-heading"><div><span className="dk-eyebrow">AT A GLANCE</span><h2>DENKRAUM <em>в цифрах.</em></h2></div><span className="dk-section-note">LEARNING OVERVIEW</span></div>
-          <div className="dk-stats-grid">{stats.map((stat, index) => <article className="dk-stat" key={stat.label}><div className="dk-stat-top"><span className="dk-stat-decoration">✳</span></div><div className="dk-stat-value">{loading ? <span className="dk-skeleton" /> : stat.value}</div><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
+          <div className="dk-stats-grid">{stats.map((stat) => <article className="dk-stat" key={stat.label}><div className="dk-stat-top"><span className="dk-stat-decoration">✳</span></div><div className="dk-stat-value">{loading ? <span className="dk-skeleton" /> : stat.value}</div><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
         </section>
 
         <section className="dk-section">
