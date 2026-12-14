@@ -37,6 +37,19 @@ function getAuthError(error: unknown): string {
     return 'Слишком много попыток. Попробуй немного позже.'
   }
 
+  if (
+    message.includes('failed to fetch') ||
+    message.includes('networkerror') ||
+    message.includes('network request failed') ||
+    message.includes('fetch failed')
+  ) {
+    return 'Не удалось подключиться к серверу авторизации. Проверь интернет или VPN и попробуй ещё раз.'
+  }
+
+  if (message.includes('redirect_uri_mismatch')) {
+    return 'Адрес перенаправления Google не совпадает с настройками OAuth.'
+  }
+
   if (message.includes('provider is not enabled')) {
     return 'Авторизация через Google пока не включена в Supabase.'
   }
