@@ -25,44 +25,6 @@ function formatUsername(email: string) {
     .join(' ')
 }
 
-function DenkraumMark() {
-  return (
-    <svg viewBox="0 0 64 64" className="denkraum-mark" aria-hidden="true">
-      <defs>
-        <linearGradient id="denkraum-mark-gradient" x1="8" y1="5" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#b9cdb2" />
-          <stop offset=".52" stopColor="#789b83" />
-          <stop offset="1" stopColor="#416b5b" />
-        </linearGradient>
-        <linearGradient id="denkraum-mark-shine" x1="12" y1="8" x2="42" y2="52" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#eef3e8" />
-          <stop offset="1" stopColor="#a9c2ad" />
-        </linearGradient>
-      </defs>
-      <path
-        className="denkraum-mark-shell"
-        d="M8 6H29C47 6 58 16.5 58 32S47 58 29 58H8V6Z"
-        fill="url(#denkraum-mark-gradient)"
-      />
-      <path
-        className="denkraum-mark-inner"
-        d="M18 17H29C40.5 17 47 22 47 32S40.5 47 29 47H18V17Z"
-        fill="#f8f7f0"
-      />
-      <path
-        className="denkraum-mark-fold"
-        d="M8 6H18V58H8V6Z"
-        fill="url(#denkraum-mark-shine)"
-        opacity=".9"
-      />
-      <path
-        className="denkraum-mark-spark"
-        d="M38 23.5L41.2 29.3L47 32L41.2 34.8L38 40.5L34.8 34.8L29 32L34.8 29.3L38 23.5Z"
-        fill="#416b5b"
-      />
-    </svg>
-  )
-}
 
 export default function Header({
   user,
@@ -81,7 +43,6 @@ export default function Header({
         type="button"
         aria-label="DENKRAUM — главная"
       >
-        <DenkraumMark />
         <span className="header-brand-copy">
           <strong className="header-brand-name">DENKRAUM</strong>
           <small>THE ART OF LEARNING</small>
