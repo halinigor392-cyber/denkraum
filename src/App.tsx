@@ -100,8 +100,8 @@ export default function App() {
 
       <main className="main-layout" key={settingsOpen ? 'settings' : activePage}>
         <div className="wall-illustrations" aria-hidden="true">
-          <img className="wall-sketch wall-sketch-city" src="./assets/petersburg-engraving.webp" alt="" />
-          <img className="wall-sketch wall-sketch-bridge" src="./assets/paris-bridge.webp" alt="" />
+          <img className="wall-sketch wall-sketch-city" src="/denkraum/assets/petersburg-engraving.webp" alt="" />
+          <img className="wall-sketch wall-sketch-bridge" src="/denkraum/assets/paris-bridge.webp" alt="" />
         </div>
         {settingsOpen ? (
           <div className="dashboard-content settings-page">
