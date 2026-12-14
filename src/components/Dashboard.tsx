@@ -328,6 +328,94 @@ const styles = `
  .dk-dashboard .dk-area-card:nth-child(2n){padding-left:16px}
 }
 
+/* SOFT ROUNDED SURFACES */
+.dk-dashboard .dk-hero {
+  border: 0;
+  border-radius: 34px;
+  overflow: hidden;
+  box-shadow: 0 18px 48px rgba(75, 103, 79, .08);
+  background: linear-gradient(125deg, #edf3e9 0%, #e4eee2 52%, #dce9dc 100%);
+}
+.dk-dashboard .dk-architecture::before,
+.dk-dashboard .dk-architecture::after { border-color: rgba(91, 126, 99, .16); }
+.dk-dashboard .dk-stats-grid,
+.dk-dashboard .dk-program,
+.dk-dashboard .dk-level-grid,
+.dk-dashboard .dk-areas-grid,
+.dk-dashboard .dk-details-grid {
+  border: 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: rgba(245, 249, 242, .72);
+}
+.dk-dashboard .dk-stat,
+.dk-dashboard .dk-level-card,
+.dk-dashboard .dk-area-card,
+.dk-dashboard .dk-detail {
+  border: 0;
+  background: transparent;
+}
+.dk-dashboard .dk-stat + .dk-stat,
+.dk-dashboard .dk-level-card + .dk-level-card,
+.dk-dashboard .dk-area-card + .dk-area-card,
+.dk-dashboard .dk-detail + .dk-detail {
+  border-left: 1px solid rgba(91, 126, 99, .10);
+}
+.dk-dashboard .dk-level-card:hover,
+.dk-dashboard .dk-area-card:hover,
+.dk-dashboard .dk-stat:hover {
+  background: rgba(255,255,255,.58);
+}
+.dk-dashboard .dk-level-line {
+  border-radius: 999px;
+  background: #dce8d9;
+}
+.dk-dashboard .dk-show-details,
+.dk-dashboard .dk-secondary-button,
+.dk-dashboard .dk-primary-button {
+  border-radius: 999px;
+}
+.dk-dashboard .dk-show-details {
+  padding-inline: 22px;
+  background: rgba(239, 245, 235, .72);
+  border: 0;
+}
+.dk-dashboard .dk-primary-button {
+  border: 0;
+  background: #64866f;
+  box-shadow: 0 8px 20px rgba(76, 112, 85, .14);
+}
+.dk-dashboard .dk-primary-button:hover { background: #52745e; }
+.dk-dashboard .dk-secondary-button {
+  border: 0;
+  background: #e8f0e5;
+  color: #496b55;
+}
+.dk-dashboard .dk-slider-dot {
+  border-radius: 999px;
+}
+.dk-dashboard .dk-arrow {
+  border: 0;
+  border-radius: 50%;
+  background: #e9f0e6;
+}
+.dk-dashboard .dk-message,
+.dk-dashboard .dk-empty-state {
+  border: 0;
+  border-radius: 24px;
+  background: rgba(239,245,235,.8);
+}
+@media(max-width:720px) {
+  .dk-dashboard .dk-hero { border-radius: 26px; }
+  .dk-dashboard .dk-stats-grid,
+  .dk-dashboard .dk-program,
+  .dk-dashboard .dk-level-grid,
+  .dk-dashboard .dk-areas-grid { border-radius: 22px; }
+  .dk-dashboard .dk-stat + .dk-stat,
+  .dk-dashboard .dk-level-card + .dk-level-card,
+  .dk-dashboard .dk-area-card + .dk-area-card { border-left: 0; }
+}
+
 `
 
 
