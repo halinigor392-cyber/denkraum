@@ -7,11 +7,11 @@ type HeaderProps = {
 }
 
 const navigation = [
-  { id: 'dashboard', label: 'Главная', number: '01' },
-  { id: 'grammar', label: 'Грамматика', number: '02' },
-  { id: 'vocabulary', label: 'Словарь', number: '03' },
-  { id: 'practice', label: 'Практика', number: '04' },
-  { id: 'progress', label: 'Прогресс', number: '05' },
+  { id: 'dashboard', label: 'Главная' },
+  { id: 'grammar', label: 'Грамматика' },
+  { id: 'vocabulary', label: 'Словарь' },
+  { id: 'practice', label: 'Практика' },
+  { id: 'progress', label: 'Прогресс' },
 ]
 
 function formatUsername(email: string) {
@@ -82,7 +82,6 @@ export default function Header({
               onClick={() => onNavigate(item.id)}
               aria-current={isActive ? 'page' : undefined}
             >
-              <span className="header-nav-number">{item.number}</span>
               <span className="header-nav-label">{item.label}</span>
             </button>
           )
