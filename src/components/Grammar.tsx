@@ -151,7 +151,7 @@ export default function Grammar() {
               <figcaption>ROME · ITALY</figcaption>
             </figure>
             <span className="grammar-photo-stamp">EXPLORE<br />THE WORLD</span>
-          </div>    </svg>
+          </div>
           <span className="grammar-illustration-caption">A LITTLE EVERY DAY<br /><strong>A BIG DIFFERENCE</strong></span>
         </div>
       </section>
