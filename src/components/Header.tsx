@@ -44,7 +44,7 @@ export default function Header({
         aria-label="DENKRAUM — главная"
       >
         <span className="header-brand-copy">
-          <strong className="header-brand-name">DENKRAUM</strong>
+          <strong className="header-brand-name">Denkraum</strong>
           <small>THE ART OF LEARNING</small>
         </span>
       </button>
