@@ -100,8 +100,56 @@ export default function App() {
 
       <main className="main-layout" key={settingsOpen ? 'settings' : activePage}>
         <div className="wall-illustrations" aria-hidden="true">
-          <img className="wall-sketch wall-sketch-city" src="/denkraum/assets/petersburg-engraving.webp" alt="" />
-          <img className="wall-sketch wall-sketch-bridge" src="/denkraum/assets/paris-bridge.webp" alt="" />
+          <svg className="wall-building wall-building-paris wall-building-a" viewBox="0 0 420 520">
+            <g fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M42 474V190l28-20 18-76 38-30 34 30 16 76 27 20v284M48 190h149M76 170h116M91 94l35-48 35 48M105 76h42M126 47V25"/>
+              <path d="M70 210h146M70 286h146M70 362h146M70 438h146M86 210v264M126 210v264M166 210v264M206 210v264"/>
+              <path d="M91 228h23v37H91zM130 228h23v37h-23zM170 228h23v37h-23zM91 304h23v37H91zM130 304h23v37h-23zM170 304h23v37h-23zM91 380h23v37H91zM130 380h23v37h-23zM170 380h23v37h-23z"/>
+              <path d="M60 192l26-18h106l27 18M62 278h151M62 354h151M62 430h151M34 474h190M26 486h208"/>
+              <path d="M242 474V250l24-18h95l26 18v224M254 250h119M254 310h119M254 370h119M254 430h119M271 250v224M312 250v224M354 250v224"/>
+              <path d="M276 267h22v29h-22zM319 267h22v29h-22zM276 327h22v29h-22zM319 327h22v29h-22zM276 387h22v29h-22zM319 387h22v29h-22z"/>
+              <path d="M252 232l61-42 61 42M278 190l35-36 36 36M313 154v-34M305 120h16M239 486h157"/>
+              <path d="M18 474c28-18 45-18 67 0M365 474c18-20 33-23 48-4M16 492c28-9 48-9 73 0M355 492c24-10 42-10 59 0"/>
+              <path d="M18 155c20-24 40-28 59-12M354 95c19-18 36-19 54-4M29 130l-8-13m17 5-2-17m345 31 9-12m-22 4 1-16"/>
+            </g>
+          </svg>
+          <svg className="wall-building wall-building-spire wall-building-b" viewBox="0 0 360 560">
+            <g fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M180 24l-22 112h44L180 24zM169 136v34h22v-34M150 170h60v38h-60zM139 208h82v28h-82zM126 236h108v240H126z"/>
+              <path d="M150 236v240M180 236v240M210 236v240M126 286h108M126 336h108M126 386h108M126 436h108"/>
+              <path d="M159 250h15v25h-15zM186 250h15v25h-15zM159 300h15v25h-15zM186 300h15v25h-15zM159 350h15v25h-15zM186 350h15v25h-15zM159 400h15v25h-15zM186 400h15v25h-15z"/>
+              <path d="M96 476V300l30-24M234 276l30 24v176M96 320h30M234 320h30M96 372h30M234 372h30M96 424h30M234 424h30"/>
+              <path d="M78 476h204M62 490h236M142 208v-20h76v20M150 188l30-38 30 38M180 24V8m-8 16h16"/>
+              <path d="M40 476c16-26 32-35 56-34M264 442c24-2 42 8 56 34M22 500c35-12 60-12 94 0M224 500c36-12 67-12 104 0"/>
+            </g>
+          </svg>
+          <svg className="wall-building wall-building-arcade wall-building-c" viewBox="0 0 480 360">
+            <g fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M28 300V108l48-34h330l48 34v192M28 108h426M48 130h388M48 292h388M18 310h444"/>
+              <path d="M48 130v162M112 130v162M176 130v162M240 130v162M304 130v162M368 130v162M432 130v162"/>
+              <path d="M48 292v-60a32 32 0 0 1 64 0v60M112 292v-60a32 32 0 0 1 64 0v60M176 292v-60a32 32 0 0 1 64 0v60M240 292v-60a32 32 0 0 1 64 0v60M304 292v-60a32 32 0 0 1 64 0v60M368 292v-60a32 32 0 0 1 64 0v60"/>
+              <path d="M82 74l42-38h232l42 38M124 36V18h232v18M146 18v-8h188v8M70 150h340M70 166h340M70 182h340"/>
+              <path d="M80 148h24v28H80zM144 148h24v28h-24zM208 148h24v28h-24zM272 148h24v28h-24zM336 148h24v28h-24z"/>
+            </g>
+          </svg>
+          <svg className="wall-building wall-building-paris wall-building-d" viewBox="0 0 420 520">
+            <g fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M38 480V208l38-30h270l38 30v272M38 208h346M58 230h306M58 310h306M58 390h306M58 470h306"/>
+              <path d="M76 230v250M142 230v250M208 230v250M274 230v250M340 230v250"/>
+              <path d="M89 248h34v42H89zM155 248h34v42h-34zM221 248h34v42h-34zM287 248h34v42h-34zM89 328h34v42H89zM155 328h34v42h-34zM221 328h34v42h-34zM287 328h34v42h-34z"/>
+              <path d="M82 178l46-54h164l46 54M128 124V94h164v30M153 94l52-55 52 55M205 39V20M194 20h22"/>
+              <path d="M24 480h372M12 494h396M52 508h320"/>
+            </g>
+          </svg>
+          <svg className="wall-building wall-building-spire wall-building-e" viewBox="0 0 360 560">
+            <g fill="none" stroke="currentColor" strokeWidth="1.45" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M180 18l-18 104h36L180 18zM166 122v30h28v-30M145 152h70v44h-70zM130 196h100v280H130z"/>
+              <path d="M130 246h100M130 296h100M130 346h100M130 396h100M130 446h100M155 196v280M180 196v280M205 196v280"/>
+              <path d="M157 210h17v24h-17zM186 210h17v24h-17zM157 260h17v24h-17zM186 260h17v24h-17zM157 310h17v24h-17zM186 310h17v24h-17zM157 360h17v24h-17zM186 360h17v24h-17z"/>
+              <path d="M88 476V280l42-26M230 254l42 26v196M70 476h220M56 490h248M180 18V4"/>
+              <path d="M32 476c24-28 42-34 56-30M272 446c22-4 42 7 56 30M20 504c40-12 68-12 104 0M236 504c38-12 70-12 104 0"/>
+            </g>
+          </svg>
         </div>
         {settingsOpen ? (
           <div className="dashboard-content settings-page">
