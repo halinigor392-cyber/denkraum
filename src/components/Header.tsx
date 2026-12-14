@@ -65,7 +65,7 @@ export default function Header({
       >
         <DenkraumMark />
         <span className="header-brand-copy">
-          <strong>DENKRAUM</strong>
+          <strong className="header-brand-name">DENKRAUM</strong>
           <small>THE ART OF LEARNING</small>
         </span>
       </button>
@@ -83,7 +83,7 @@ export default function Header({
               aria-current={isActive ? 'page' : undefined}
             >
               <span className="header-nav-number">{item.number}</span>
-              <span>{item.label}</span>
+              <span className="header-nav-label">{item.label}</span>
             </button>
           )
         })}
@@ -92,7 +92,7 @@ export default function Header({
       <div className="header-user">
         <button
           type="button"
-          className="header-settings"
+          className="header-settings-button"
           onClick={onOpenSettings}
           aria-label="Настройки"
           title="Настройки"
@@ -113,12 +113,12 @@ export default function Header({
           </svg>
         </button>
 
-        <div className="header-user-info">
-          <span className="header-user-name">{username}</span>
-          <span className="header-user-role">LEARNER</span>
+        <div className="header-profile-copy">
+          <span className="header-profile-name">{username}</span>
+          <span className="header-profile-role">LEARNER</span>
         </div>
 
-        <div className="header-avatar" aria-label={username}>
+        <div className="header-profile-avatar" aria-label={username}>
           {initial}
         </div>
       </div>
