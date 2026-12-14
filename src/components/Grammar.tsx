@@ -156,7 +156,7 @@ export default function Grammar() {
             <text x="344" y="445" textAnchor="middle" fill="#8a6a50" fontSize="11" letterSpacing="4">LANGUAGE OPENS WORLDS</text>
           </svg>
           <span className="grammar-illustration-caption">A LITTLE EVERY DAY<br /><strong>A BIG DIFFERENCE</strong></span>
-        </div></div>
+        </div>
       </section>
 
       <section className="grammar-route" aria-label="Маршрут обучения">
