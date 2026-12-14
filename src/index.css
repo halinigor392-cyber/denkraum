@@ -2483,3 +2483,80 @@ input:focus, textarea:focus, select:focus {
     animation: none !important;
   }
 }
+
+/* SOFT ROUNDED DESIGN SYSTEM — no harsh card outlines */
+:root {
+  --ink: #304239;
+  --muted: #78877d;
+  --line: rgba(105, 132, 113, .13);
+  --paper: #fbfcf8;
+  --milk: #f4f7f0;
+  --oat: #e8eee4;
+  --latte: #c4d3c0;
+  --caramel: #789783;
+  --mocha: #587363;
+  --espresso: #30483a;
+  --shadow: 0 14px 38px rgba(66, 91, 72, .07);
+}
+body {
+  color: var(--ink);
+  background: linear-gradient(135deg, #f8faf5 0%, #eff4ec 52%, #f8faf6 100%);
+}
+.denkraum-header {
+  background: rgba(249, 251, 246, .88);
+  border-bottom: 0;
+  box-shadow: 0 8px 30px rgba(66, 91, 72, .035);
+  backdrop-filter: blur(18px);
+}
+.denkraum-header::before { display: none; }
+.denkraum-mark {
+  border: 0;
+  border-radius: 17px;
+  background: linear-gradient(145deg, #e3eddf, #c8d9c9);
+  color: #496b56;
+  box-shadow: 0 7px 18px rgba(83, 117, 91, .12);
+  overflow: hidden;
+}
+.header-nav-item { border-radius: 999px; }
+.header-nav-item:hover { background: rgba(199, 218, 196, .35); }
+.header-nav-item.active::before { display: none; }
+.header-nav-item.active { background: #e6eee3; color: #45644f; border-radius: 999px; }
+.header-settings-button {
+  border: 0;
+  border-radius: 15px;
+  background: #eaf0e7;
+  color: #587363;
+}
+.header-settings-button:hover { background: #dce9dc; color: #365744; border: 0; }
+.editorial-panel, .dashboard-card, .stat-card, .progress-card,
+.activity-card, .settings-panel, .grammar-card, .vocabulary-card, .practice-card {
+  border: 0;
+  border-radius: 26px;
+  background: rgba(251, 253, 248, .82);
+  box-shadow: 0 12px 34px rgba(66, 91, 72, .055);
+}
+.editorial-panel::before, .dashboard-card::before, .stat-card::before,
+.progress-card::before, .activity-card::before, .settings-panel::before,
+.grammar-card::before, .vocabulary-card::before, .practice-card::before { display: none; }
+.dashboard-card, .stat-card, .progress-card, .activity-card {
+  transition: transform .28s ease, box-shadow .28s ease;
+}
+.dashboard-card:hover, .stat-card:hover, .progress-card:hover, .activity-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 42px rgba(66, 91, 72, .09);
+}
+.primary-button, .button-primary, .secondary-button, .button-secondary,
+.logout-button, .dk-primary-button, .dk-secondary-button {
+  border-radius: 999px;
+}
+input, textarea, select {
+  border: 1px solid rgba(105, 132, 113, .12);
+  border-radius: 16px;
+  background: rgba(255,255,255,.78);
+}
+.settings-panel { padding: 34px; }
+.grammar-card, .vocabulary-card, .practice-card { padding: 28px; }
+.progress-track { background: #e3ebdf; }
+table { border-radius: 18px; overflow: hidden; }
+th { background: #eaf0e6; }
+
