@@ -135,25 +135,28 @@ export default function Grammar() {
         </div>
 
         <div className="grammar-illustration" aria-hidden="true">
-          <span className="grammar-sticker sticker-top">ENGLISH · 101</span>
-          <span className="grammar-sticker sticker-side">LEARN BY DOING</span>
-          <div className="grammar-photo-gallery">
-            <figure className="grammar-photo grammar-photo-main">
-              <img src="https://images.unsplash.com/photo-1511739001486-6bfe10ce785f?auto=format&fit=crop&w=1200&q=85" alt="Эйфелева башня в Париже" />
-              <figcaption>PARIS · FRANCE</figcaption>
-            </figure>
-            <figure className="grammar-photo grammar-photo-top">
-              <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=85" alt="Биг-Бен и Вестминстерский дворец в Лондоне" />
-              <figcaption>LONDON · UK</figcaption>
-            </figure>
-            <figure className="grammar-photo grammar-photo-bottom">
-              <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?auto=format&fit=crop&w=800&q=85" alt="Колизей в Риме" />
-              <figcaption>ROME · ITALY</figcaption>
-            </figure>
-            <span className="grammar-photo-stamp">EXPLORE<br />THE WORLD</span>
-          </div>
+          <svg viewBox="0 0 660 470" role="presentation" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="archWash" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stopColor="#d8c2a9" stopOpacity=".62" />
+                <stop offset="1" stopColor="#b18b68" stopOpacity=".18" />
+              </linearGradient>
+            </defs>
+            <circle cx="344" cy="224" r="178" fill="none" stroke="#b99b7b" strokeWidth="1.2" strokeDasharray="3 9" />
+            <circle cx="344" cy="224" r="150" fill="none" stroke="#c8ad91" strokeWidth="1" />
+            <path d="M48 391H615" stroke="#98775a" strokeWidth="2" fill="none" />
+            <path d="M82 390V264h68v126M94 264v-28h44v28M91 290h50M91 316h50M91 342h50M106 390v-27h26v27" fill="url(#archWash)" stroke="#8e7057" strokeWidth="2" />
+            <path d="M164 390V205h105v185M177 205v-35h79v35M170 235h94M170 267h94M170 299h94M170 331h94M194 390v-54h44v54" fill="url(#archWash)" stroke="#8e7057" strokeWidth="2" />
+            <path d="M281 390V150h155v240M296 150v-28h125v28M291 185h135M291 222h135M291 259h135M291 296h135M291 333h135M321 390v-75q37-50 75 0v75" fill="url(#archWash)" stroke="#806047" strokeWidth="2.4" />
+            <path d="M315 150v-36h87v36M337 114V83h44v31M344 83V64h30v19" fill="none" stroke="#806047" strokeWidth="2.2" />
+            <path d="M456 390V245h78v145M466 245v-25h58v25M462 275h66M462 305h66M462 335h66M480 390v-42h28v42" fill="url(#archWash)" stroke="#8e7057" strokeWidth="2" />
+            <path d="M522 390V292h52v98M529 292v-20h38v20M526 319h44M526 346h44" fill="none" stroke="#8e7057" strokeWidth="2" />
+            <path d="M55 211c42-30 76-30 110 0M477 110c35-27 68-25 99 3M76 165l12-17 12 17M548 174l10-15 10 15" fill="none" stroke="#b18b68" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M60 410c100 18 185 18 285 0s180-18 255 0" fill="none" stroke="#c3a98d" strokeWidth="1.2" />
+            <text x="344" y="445" textAnchor="middle" fill="#8a6a50" fontSize="11" letterSpacing="4">LANGUAGE OPENS WORLDS</text>
+          </svg>
           <span className="grammar-illustration-caption">A LITTLE EVERY DAY<br /><strong>A BIG DIFFERENCE</strong></span>
-        </div>
+        </div></div>
       </section>
 
       <section className="grammar-route" aria-label="Маршрут обучения">
