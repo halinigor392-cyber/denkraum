@@ -174,6 +174,15 @@ export default function Grammar() {
         </div>
       </section>
 
+      <section className="grammar-editorial-intro">
+        <div className="grammar-editorial-copy"><span>GRAMMAR IS A SYSTEM</span><h2>Понимай логику.<br/><em>Строй уверенные фразы.</em></h2><p>Грамматика — не набор разрозненных правил. Это система, которая помогает точно выражать время, отношения между идеями и оттенки смысла.</p></div>
+        <div className="grammar-editorial-notes"><article><span>01 / UNDERSTAND</span><strong>Разберись в принципе</strong><p>Пойми, почему конструкция работает именно так.</p></article><article><span>02 / RECOGNISE</span><strong>Узнавай в контексте</strong><p>Находи грамматические формы в живой речи и текстах.</p></article><article><span>03 / APPLY</span><strong>Используй самостоятельно</strong><p>Переноси правило в собственные предложения.</p></article></div>
+      </section>
+      <section className="grammar-focus-strip">
+        <div><span>THE LEARNING CYCLE</span><h2>Learn · Practise · Master</h2></div>
+        <p>Изучение → упражнения → обратная связь → повторение. Последовательность важнее механического заучивания.</p>
+      </section>
+
       <section className="grammar-catalog" id="grammar-catalog">
         <div className="grammar-catalog-heading">
           <div>
