@@ -5,16 +5,16 @@ type DashboardProps = { user: string; onNavigate: (page: string) => void }
 type ProgramTotals = { levels: number; modules: number; topics: number }
 
 const slides = [
-  { id: 'grammar', number: '01', label: 'GRAMMAR', kicker: 'BUILD A STRONG FOUNDATION', title: 'Понимай', accent: 'структуру.', description: 'Разбирайся в логике английского языка: от базовых конструкций до сложных грамматических систем.', action: 'Изучать грамматику', note: 'STRUCTURE · CLARITY · CONFIDENCE' },
-  { id: 'vocabulary', number: '02', label: 'VOCABULARY', kicker: 'MAKE EVERY WORD COUNT', title: 'Расширяй', accent: 'горизонты.', description: 'Собирай точную лексику, замечай оттенки значений и учись использовать слова в естественном контексте.', action: 'Открыть словарь', note: 'WORDS · CONTEXT · MEANING' },
-  { id: 'practice', number: '03', label: 'PRACTICE', kicker: 'TURN KNOWLEDGE INTO SKILL', title: 'Говори', accent: 'свободнее.', description: 'Закрепляй знания в заданиях и постепенно развивай чтение, аудирование, письмо и разговорную речь.', action: 'Перейти к практике', note: 'LISTEN · WRITE · SPEAK' },
+  { id: 'grammar', label: 'GRAMMAR', kicker: 'BUILD A STRONG FOUNDATION', title: 'Понимай', accent: 'структуру.', description: 'Разбирайся в логике английского языка: от базовых конструкций до сложных грамматических систем.', action: 'Изучать грамматику', note: 'STRUCTURE · CLARITY · CONFIDENCE' },
+  { id: 'vocabulary', label: 'VOCABULARY', kicker: 'MAKE EVERY WORD COUNT', title: 'Расширяй', accent: 'горизонты.', description: 'Собирай точную лексику, замечай оттенки значений и учись использовать слова в естественном контексте.', action: 'Открыть словарь', note: 'WORDS · CONTEXT · MEANING' },
+  { id: 'practice', label: 'PRACTICE', kicker: 'TURN KNOWLEDGE INTO SKILL', title: 'Говори', accent: 'свободнее.', description: 'Закрепляй знания в заданиях и постепенно развивай чтение, аудирование, письмо и разговорную речь.', action: 'Перейти к практике', note: 'LISTEN · WRITE · SPEAK' },
 ]
 
 const learningAreas = [
-  { id: 'grammar', number: '01', title: 'Грамматика', subtitle: 'THE STRUCTURE OF LANGUAGE', description: 'Правила, времена и языковые конструкции.', symbol: 'Aa' },
-  { id: 'vocabulary', number: '02', title: 'Словарь', subtitle: 'WORDS & EXPRESSIONS', description: 'Лексика, выражения и примеры употребления.', symbol: 'Ab' },
-  { id: 'practice', number: '03', title: 'Практика', subtitle: 'LEARN BY DOING', description: 'Упражнения для развития языковых навыков.', symbol: '↗' },
-  { id: 'progress', number: '04', title: 'Прогресс', subtitle: 'YOUR DEVELOPMENT', description: 'Результаты обучения и динамика развития.', symbol: '✳' },
+  { id: 'grammar', title: 'Грамматика', subtitle: 'THE STRUCTURE OF LANGUAGE', description: 'Правила, времена и языковые конструкции.', symbol: 'Aa' },
+  { id: 'vocabulary', title: 'Словарь', subtitle: 'WORDS & EXPRESSIONS', description: 'Лексика, выражения и примеры употребления.', symbol: 'Ab' },
+  { id: 'practice', title: 'Практика', subtitle: 'LEARN BY DOING', description: 'Упражнения для развития языковых навыков.', symbol: '↗' },
+  { id: 'progress', title: 'Прогресс', subtitle: 'YOUR DEVELOPMENT', description: 'Результаты обучения и динамика развития.', symbol: '✳' },
 ]
 
 function FeatureArtwork({ kind }: { kind: string }) {
@@ -153,6 +153,120 @@ const styles = `
 @media(max-width:430px){.dk-dashboard .dk-level-grid,.dk-dashboard .dk-areas-grid{grid-template-columns:1fr}.dk-dashboard .dk-level-card+.dk-level-card,.dk-dashboard .dk-area-card+.dk-area-card{border-left:0}.dk-dashboard .dk-area-card{min-height:205px}.dk-dashboard .dk-area-card:nth-child(n){border-top:1px solid var(--dk-line)}}
 @media(prefers-reduced-motion:reduce){.dk-dashboard .dk-hero,.dk-dashboard .dk-hero-copy{animation:none}}
 
+
+/* FULL-BLEED EDITORIAL LAYOUT — no centered card/container */
+.dk-dashboard{
+  width:100%!important;max-width:none!important;margin:0!important;
+  padding:0 0 0!important;overflow:visible!important;
+  background:#f3f4ef!important;color:#17221d!important;
+}
+.dk-dashboard .dk-hero{
+  width:100%;min-height:calc(100svh - 94px);margin:0;
+  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  border:0!important;border-radius:0!important;box-shadow:none!important;
+  background:linear-gradient(115deg,#e8ece5 0%,#e1e8df 50%,#d8e1d5 100%)!important;
+  animation:dk-fullscreen-arrive 1.05s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes dk-fullscreen-arrive{
+  from{opacity:0;transform:translateY(30px);clip-path:inset(5% 0 0)}
+  to{opacity:1;transform:translateY(0);clip-path:inset(0)}
+}
+.dk-dashboard .dk-hero-copy{padding:clamp(50px,8vw,130px) clamp(28px,8vw,140px)}
+.dk-dashboard .dk-hero h1{font-size:clamp(64px,8vw,118px);letter-spacing:-.075em;line-height:.9}
+.dk-dashboard .dk-hero-description{max-width:490px;font-size:clamp(14px,1.15vw,17px);line-height:1.9}
+.dk-dashboard .dk-hero-stage{padding:40px clamp(20px,6vw,90px) 90px}
+.dk-dashboard .dk-slide-track{height:min(48vh,500px);min-height:360px}
+.dk-dashboard .dk-artwork{width:min(100%,600px);height:100%;max-height:500px;transform:scale(1.08)}
+.dk-dashboard .dk-show-details{
+  width:100%;margin:0;padding:24px clamp(28px,8vw,140px);
+  border:0;border-bottom:1px solid rgba(23,34,29,.14);
+  background:#e9ede7;color:#20352a;
+}
+.dk-dashboard .dk-details-grid{
+  margin:0;padding:0 clamp(28px,8vw,140px);
+  background:#e9ede7;border:0;border-bottom:1px solid rgba(23,34,29,.14);
+}
+.dk-dashboard .dk-detail{padding:32px 24px;background:transparent}
+.dk-dashboard .dk-detail+.dk-detail{border-left:1px solid rgba(23,34,29,.14)}
+.dk-dashboard .dk-section{
+  width:100%;margin:0;padding:clamp(58px,7vw,104px) clamp(28px,8vw,140px);
+  background:#f3f4ef;
+}
+.dk-dashboard .dk-section:nth-of-type(odd){background:#edf0e9}
+.dk-dashboard .dk-section-heading{margin-bottom:34px}
+.dk-dashboard .dk-section-heading h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.065em}
+.dk-dashboard .dk-program{
+  margin:28px 0 0;border:0;border-top:1px solid rgba(23,34,29,.17);
+  border-bottom:1px solid rgba(23,34,29,.17);background:transparent;
+}
+.dk-dashboard .dk-program-title{padding:30px 0}
+.dk-dashboard .dk-level-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:transparent}
+.dk-dashboard .dk-level-card{
+  min-height:205px;padding:28px 26px;background:transparent;
+  border:0;border-top:1px solid rgba(23,34,29,.14);
+}
+.dk-dashboard .dk-level-card+.dk-level-card{border-left:1px solid rgba(23,34,29,.14)}
+.dk-dashboard .dk-level-card:hover{background:rgba(215,225,211,.45)}
+.dk-dashboard .dk-level-top{justify-content:flex-end}
+.dk-dashboard .dk-level-top span:first-child:not(:last-child){display:none}
+.dk-dashboard .dk-stats-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border:0;border-top:1px solid rgba(23,34,29,.16);
+  border-bottom:1px solid rgba(23,34,29,.16);background:transparent;
+}
+.dk-dashboard .dk-stat{min-height:185px;padding:28px 25px;background:transparent}
+.dk-dashboard .dk-stat+.dk-stat{border-left:1px solid rgba(23,34,29,.16)}
+.dk-dashboard .dk-stat-top{justify-content:flex-end}
+.dk-dashboard .dk-stat-value{font-size:clamp(42px,5vw,64px)}
+.dk-dashboard .dk-areas-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));gap:0;
+  border:0;border-top:1px solid rgba(23,34,29,.16);
+  border-bottom:1px solid rgba(23,34,29,.16);background:transparent;
+}
+.dk-dashboard .dk-area-card{
+  min-height:290px;padding:32px 28px;background:transparent;border:0;
+}
+.dk-dashboard .dk-area-card+.dk-area-card{border-left:1px solid rgba(23,34,29,.16)}
+.dk-dashboard .dk-area-card:hover{background:rgba(215,225,211,.48)}
+.dk-dashboard .dk-area-symbol{font-size:clamp(42px,5vw,64px)}
+.dk-dashboard .dk-area-bottom h3{font-size:clamp(30px,3vw,42px)}
+.dk-dashboard .dk-footer{
+  margin:0;padding:26px clamp(28px,8vw,140px);
+  border-top:1px solid rgba(23,34,29,.16);background:#e9ede7;
+}
+@media(max-width:900px){
+  .dk-dashboard .dk-hero{min-height:calc(100svh - 110px);grid-template-columns:1fr 1fr}
+  .dk-dashboard .dk-hero-copy{padding:48px 30px}
+  .dk-dashboard .dk-hero-stage{padding-inline:18px}
+  .dk-dashboard .dk-areas-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dk-dashboard .dk-area-card:nth-child(3){border-left:0;border-top:1px solid rgba(23,34,29,.16)}
+  .dk-dashboard .dk-area-card:nth-child(4){border-top:1px solid rgba(23,34,29,.16)}
+}
+@media(max-width:680px){
+  .dk-dashboard .dk-hero{min-height:0;grid-template-columns:1fr}
+  .dk-dashboard .dk-hero-copy{padding:52px 24px 18px}
+  .dk-dashboard .dk-hero h1{font-size:clamp(58px,14vw,86px)}
+  .dk-dashboard .dk-hero-stage{min-height:360px;padding:0 12px 68px}
+  .dk-dashboard .dk-slide-track{height:290px;min-height:290px}
+  .dk-dashboard .dk-artwork{transform:scale(.82)}
+  .dk-dashboard .dk-section{padding:58px 24px}
+  .dk-dashboard .dk-level-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dk-dashboard .dk-level-card:nth-child(odd){border-left:0}
+  .dk-dashboard .dk-level-card:nth-child(even){border-left:1px solid rgba(23,34,29,.14)}
+  .dk-dashboard .dk-stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .dk-dashboard .dk-stat:nth-child(odd){border-left:0}
+  .dk-dashboard .dk-stat:nth-child(n+3){border-top:1px solid rgba(23,34,29,.16)}
+  .dk-dashboard .dk-details-grid{grid-template-columns:1fr;padding-inline:24px}
+  .dk-dashboard .dk-detail+.dk-detail{border-left:0;border-top:1px solid rgba(23,34,29,.14)}
+  .dk-dashboard .dk-footer{padding:24px;flex-direction:column}
+}
+@media(max-width:430px){
+  .dk-dashboard .dk-level-grid,.dk-dashboard .dk-areas-grid{grid-template-columns:1fr}
+  .dk-dashboard .dk-level-card+.dk-level-card,.dk-dashboard .dk-area-card+.dk-area-card{border-left:0}
+  .dk-dashboard .dk-area-card{min-height:220px;border-top:1px solid rgba(23,34,29,.16)}
+}
+@media(prefers-reduced-motion:reduce){.dk-dashboard .dk-hero{animation:none}}
+
 `
 
 
@@ -236,9 +350,9 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
           <strong>{detailsOpen ? 'Скрыть возможности DENKRAUM' : 'Посмотреть, что входит в обучение'}</strong><span>{detailsOpen ? '−' : '+'}</span>
         </button>
         {detailsOpen && <div className="dk-details-grid">
-          <div className="dk-detail"><small>01 / STRUCTURE</small><strong>6 уровней CEFR</strong></div>
-          <div className="dk-detail"><small>02 / LEARNING</small><strong>Последовательная программа</strong></div>
-          <div className="dk-detail"><small>03 / PROGRESS</small><strong>Обратная связь и повторение</strong></div>
+          <div className="dk-detail"><small>STRUCTURE</small><strong>6 уровней CEFR</strong></div>
+          <div className="dk-detail"><small>LEARNING</small><strong>Последовательная программа</strong></div>
+          <div className="dk-detail"><small>PROGRESS</small><strong>Обратная связь и повторение</strong></div>
         </div>}
 
         <section className="dk-section">
@@ -255,7 +369,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
                   const modules = level.learning_modules ?? []
                   const topicCount = modules.reduce((count, module) => count + (module.learning_topics?.length ?? 0), 0)
                   return <button type="button" className="dk-level-card" key={level.id} onClick={() => onNavigate('grammar')}>
-                    <div className="dk-level-top"><span>{String(index + 1).padStart(2, '0')}</span><span>↗</span></div>
+                    <div className="dk-level-top"><span className="dk-level-open">↗</span></div>
                     <div className="dk-level-main"><span className="dk-level-cefr">{level.cefr_level}</span><h4>{level.title}</h4></div>
                     <div className="dk-level-footer"><span>{modules.length} модулей</span><span>{topicCount} тем</span></div><div className="dk-level-line" />
                   </button>
@@ -268,7 +382,7 @@ export default function Dashboard({ onNavigate }: DashboardProps) {
 
         <section className="dk-section">
           <div className="dk-section-heading"><div><span className="dk-eyebrow">AT A GLANCE</span><h2>DENKRAUM <em>в цифрах.</em></h2></div><span className="dk-section-note">LEARNING OVERVIEW</span></div>
-          <div className="dk-stats-grid">{stats.map((stat, index) => <article className="dk-stat" key={stat.label}><div className="dk-stat-top"><span>{'0' + (index + 1)}</span><span className="dk-stat-decoration">✳</span></div><div className="dk-stat-value">{loading ? <span className="dk-skeleton" /> : stat.value}</div><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
+          <div className="dk-stats-grid">{stats.map((stat, index) => <article className="dk-stat" key={stat.label}><div className="dk-stat-top"><span className="dk-stat-decoration">✳</span></div><div className="dk-stat-value">{loading ? <span className="dk-skeleton" /> : stat.value}</div><h3>{stat.label}</h3><p>{stat.description}</p></article>)}</div>
         </section>
 
         <section className="dk-section">
