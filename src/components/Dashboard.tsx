@@ -101,7 +101,6 @@ export default function Dashboard({ user, onNavigate }: DashboardProps) {
   const [error, setError] = useState<string | null>(null)
   const [activeSlide, setActiveSlide] = useState(0)
   const [detailsOpen, setDetailsOpen] = useState(false)
-  const username = user.split('@')[0].replace(/[._-]+/g, ' ').trim() || 'ученик'
 
   useEffect(() => {
     let isMounted = true
