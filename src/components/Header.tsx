@@ -1,4 +1,3 @@
-
 type HeaderProps = {
   user: string
   activePage: string
@@ -28,20 +27,39 @@ function formatUsername(email: string) {
 
 function DenkraumMark() {
   return (
-    <svg viewBox="0 0 52 52" className="denkraum-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64" className="denkraum-mark" aria-hidden="true">
+      <defs>
+        <linearGradient id="denkraum-mark-gradient" x1="8" y1="5" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#b9cdb2" />
+          <stop offset=".52" stopColor="#789b83" />
+          <stop offset="1" stopColor="#416b5b" />
+        </linearGradient>
+        <linearGradient id="denkraum-mark-shine" x1="12" y1="8" x2="42" y2="52" gradientUnits="userSpaceOnUse">
+          <stop offset="0" stopColor="#eef3e8" />
+          <stop offset="1" stopColor="#a9c2ad" />
+        </linearGradient>
+      </defs>
       <path
-        d="M8 5H27C39 5 47 13 47 26S39 47 27 47H8V5Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
+        className="denkraum-mark-shell"
+        d="M8 6H29C47 6 58 16.5 58 32S47 58 29 58H8V6Z"
+        fill="url(#denkraum-mark-gradient)"
       />
       <path
-        d="M17 14H26C34 14 39 19 39 26S34 38 26 38H17V14Z"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.5"
+        className="denkraum-mark-inner"
+        d="M18 17H29C40.5 17 47 22 47 32S40.5 47 29 47H18V17Z"
+        fill="#f8f7f0"
       />
-      <path d="M26 14V38" stroke="currentColor" strokeWidth="1.5" />
+      <path
+        className="denkraum-mark-fold"
+        d="M8 6H18V58H8V6Z"
+        fill="url(#denkraum-mark-shine)"
+        opacity=".9"
+      />
+      <path
+        className="denkraum-mark-spark"
+        d="M38 23.5L41.2 29.3L47 32L41.2 34.8L38 40.5L34.8 34.8L29 32L34.8 29.3L38 23.5Z"
+        fill="#416b5b"
+      />
     </svg>
   )
 }
