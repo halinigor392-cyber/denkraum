@@ -98,7 +98,7 @@ export default function App() {
         onOpenSettings={() => setSettingsOpen((value) => !value)}
       />
 
-      <main className="main-layout">
+      <main className="main-layout" key={settingsOpen ? 'settings' : activePage}>
         {settingsOpen ? (
           <div className="dashboard-content settings-page">
             <section className="settings-panel editorial-panel">
