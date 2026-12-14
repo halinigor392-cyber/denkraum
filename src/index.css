@@ -2413,3 +2413,73 @@ input:focus, textarea:focus, select:focus {
  .header-nav-label{font-size:10px}
 }
 
+
+
+/* DENKRAUM animated header identity */
+.denkraum-header .denkraum-mark {
+  display: block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  transform: none;
+}
+.denkraum-mark-shell {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: denkraum-mark-arrive .85s cubic-bezier(.2,.8,.2,1) both;
+}
+.denkraum-mark-inner {
+  transform-origin: center;
+  animation: denkraum-mark-reveal .9s .12s cubic-bezier(.2,.8,.2,1) both;
+}
+.denkraum-mark-fold {
+  transform-origin: left center;
+  animation: denkraum-mark-fold-in .75s .2s cubic-bezier(.2,.8,.2,1) both;
+}
+.denkraum-mark-spark {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: denkraum-mark-spark-in .65s .55s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes denkraum-mark-arrive {
+  from { opacity: 0; transform: translateY(5px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes denkraum-mark-reveal {
+  from { opacity: 0; transform: translateX(-5px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes denkraum-mark-fold-in {
+  from { opacity: 0; transform: scaleX(.25); }
+  to { opacity: .9; transform: scaleX(1); }
+}
+@keyframes denkraum-mark-spark-in {
+  0% { opacity: 0; transform: scale(.2) rotate(-35deg); }
+  70% { opacity: 1; transform: scale(1.22) rotate(8deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+.header-brand:hover .denkraum-mark-shell {
+  transform: translateY(-1px) scale(1.025);
+  transition: transform .3s cubic-bezier(.2,.8,.2,1);
+}
+.header-brand:hover .denkraum-mark-spark {
+  animation: denkraum-mark-spark-hover .7s ease;
+}
+@keyframes denkraum-mark-spark-hover {
+  0%, 100% { transform: scale(1) rotate(0); }
+  45% { transform: scale(1.28) rotate(45deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .denkraum-mark-shell,
+  .denkraum-mark-inner,
+  .denkraum-mark-fold,
+  .denkraum-mark-spark {
+    animation: none !important;
+  }
+}
