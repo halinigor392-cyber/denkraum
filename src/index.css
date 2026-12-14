@@ -2560,3 +2560,63 @@ input, textarea, select {
 table { border-radius: 18px; overflow: hidden; }
 th { background: #eaf0e6; }
 
+/* GLOBAL RADIUS PASS — eliminate sharp rectangular UI surfaces */
+:where(
+  .auth-card, .auth-tabs, .auth-tabs button, .auth-google,
+  .auth-input-wrapper input, .auth-submit, .auth-message,
+  .grammar-catalog, .grammar-card, .grammar-card-trigger,
+  .grammar-card-details, .grammar-level-badge, .grammar-levels button,
+  .grammar-count, .grammar-empty, .grammar-empty button,
+  .grammar-controls input, .grammar-overview-item,
+  .feature-panel, .feature-status, .feature-link,
+  .settings-panel, .logout-button,
+  .dashboard-card, .stat-card, .progress-card, .activity-card,
+  .editorial-panel, .primary-button, .button-primary,
+  .secondary-button, .button-secondary, .dk-primary-button,
+  .dk-secondary-button, .header-settings-button,
+  .header-profile-avatar, .header-nav-item,
+  .dk-dashboard button, .dk-dashboard [role="button"],
+  .dk-dashboard .dk-stat, .dk-dashboard .dk-level-card,
+  .dk-dashboard .dk-area-card, .dk-dashboard .dk-detail
+) {
+  border-radius: 24px;
+}
+:where(
+  .auth-tabs, .grammar-levels, .grammar-level-badge,
+  .grammar-count, .feature-status, .header-nav-item,
+  .header-settings-button, .header-profile-avatar,
+  .dk-dashboard .dk-slider-dot
+) {
+  border-radius: 999px;
+}
+:where(
+  .auth-card, .auth-tabs, .auth-google, .auth-input-wrapper input,
+  .auth-submit, .auth-message, .grammar-catalog, .grammar-card,
+  .grammar-card-trigger, .grammar-card-details, .grammar-levels button,
+  .grammar-controls input, .grammar-empty, .feature-panel,
+  .settings-panel, .dashboard-card, .stat-card, .progress-card,
+  .activity-card, .editorial-panel
+) {
+  border-color: transparent !important;
+}
+:where(
+  .auth-card, .grammar-catalog, .grammar-card, .feature-panel,
+  .settings-panel, .dashboard-card, .stat-card, .progress-card,
+  .activity-card, .editorial-panel
+) {
+  box-shadow: 0 14px 36px rgba(65, 91, 70, .065);
+}
+.auth-tabs { background: #eaf0e6; }
+.auth-tabs button.active { border-radius: 999px; }
+.auth-google, .auth-input-wrapper input { border: 0 !important; }
+.auth-submit { border: 0 !important; }
+.grammar-card { overflow: hidden; }
+.grammar-card-trigger { border: 0 !important; }
+.grammar-levels button { border: 0 !important; padding-inline: 16px; }
+.grammar-levels button.active { background: #e4eee1; }
+.feature-status { padding: 9px 15px; background: #eaf0e6; }
+.feature-link { padding: 12px 18px; background: #eaf0e6; }
+:where(button, input, textarea, select, [role="button"]) {
+  outline-offset: 3px;
+}
+
