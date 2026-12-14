@@ -4076,3 +4076,29 @@ body { color:#26372d !important; background:#f8faf7 !important; }
  .practice-feedback-grid,.progress-skill-map,.progress-reflection { grid-template-columns:1fr; }
  .feature-hero-foot { flex-direction:column; }
 }
+
+
+/* Use the supplied architectural artwork as subtle green wall overlays. */
+.wall-illustrations { position:absolute !important; inset:0 !important; z-index:0 !important; min-height:100%; overflow:hidden; pointer-events:none; }
+.wall-building-img {
+  position:absolute; display:block; height:auto; object-fit:contain;
+  opacity:.18; mix-blend-mode:multiply; pointer-events:none;
+  filter: grayscale(1) sepia(.62) saturate(1.35) hue-rotate(67deg) contrast(1.12) brightness(.92);
+}
+.wall-building-a { width:clamp(190px,23vw,320px); top:2%; right:2%; }
+.wall-building-b { width:clamp(210px,25vw,350px); top:16%; left:-2%; }
+.wall-building-c { width:clamp(175px,20vw,280px); top:33%; right:4%; }
+.wall-building-d { width:clamp(220px,26vw,365px); top:49%; left:1%; }
+.wall-building-e { width:clamp(185px,22vw,310px); top:65%; right:-1%; }
+.wall-building-f { width:clamp(200px,24vw,335px); top:80%; left:-2%; }
+.wall-building-g { width:clamp(160px,18vw,250px); top:94%; right:10%; }
+@media(max-width:760px) {
+ .wall-building-img { opacity:.12; }
+ .wall-building-a { width:210px; right:-65px; }
+ .wall-building-b { width:230px; left:-90px; }
+ .wall-building-c { width:190px; right:-55px; }
+ .wall-building-d { width:220px; left:-85px; }
+ .wall-building-e { width:200px; right:-70px; }
+ .wall-building-f { width:220px; left:-95px; }
+ .wall-building-g { width:170px; right:-50px; }
+}
