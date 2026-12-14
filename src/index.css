@@ -2620,3 +2620,59 @@ th { background: #eaf0e6; }
   outline-offset: 3px;
 }
 
+
+
+/* EXTENDED EDITORIAL WORDMARK — use the full left header space */
+.denkraum-header {
+  grid-template-columns: minmax(280px, 1fr) auto minmax(220px, 1fr);
+}
+.header-brand {
+  width: 100%;
+  min-width: 0;
+  gap: 0;
+  align-self: center;
+}
+.header-brand-copy {
+  width: 100%;
+  gap: 0;
+}
+.header-brand-name {
+  display: block;
+  width: 100%;
+  color: #344f3d;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(32px, 3vw, 43px);
+  font-weight: 600;
+  line-height: .88;
+  letter-spacing: clamp(3px, .55vw, 7px);
+  white-space: nowrap;
+}
+.header-brand-copy small {
+  display: block;
+  margin-top: 7px;
+  color: #829384;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: clamp(2px, .35vw, 4px);
+  line-height: 1;
+}
+@media (max-width: 900px) {
+  .denkraum-header {
+    grid-template-columns: minmax(190px, 1fr) auto;
+  }
+  .header-brand-name {
+    font-size: clamp(27px, 5vw, 36px);
+    letter-spacing: 3px;
+  }
+}
+@media (max-width: 560px) {
+  .header-brand-name {
+    font-size: 25px;
+    letter-spacing: 2px;
+  }
+  .header-brand-copy small {
+    font-size: 7px;
+    letter-spacing: 1.7px;
+  }
+}
