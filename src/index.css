@@ -3913,3 +3913,60 @@ body { color:#26372d !important; background:#f8faf7 !important; }
   .wall-sketch-city { opacity:.14 !important; }
   .wall-sketch-bridge { opacity:.12 !important; }
 }
+
+
+/* Subtle green architectural engravings — repeated through every learning page */
+.wall-illustrations {
+  position:absolute !important;
+  inset:0 !important;
+  z-index:0 !important;
+  overflow:hidden !important;
+  pointer-events:none !important;
+}
+.wall-building {
+  position:absolute;
+  display:block;
+  height:auto;
+  color:#5f8466;
+  fill:none;
+  opacity:.115;
+  stroke:currentColor;
+  pointer-events:none;
+  user-select:none;
+  mix-blend-mode:multiply;
+}
+.wall-building-a { width:clamp(260px,29vw,410px); top:2%; right:-2.5%; transform:rotate(3deg); }
+.wall-building-b { width:clamp(220px,23vw,330px); top:19%; left:-2%; transform:rotate(-3deg); }
+.wall-building-c { width:clamp(300px,35vw,470px); top:39%; right:-3%; transform:rotate(1.5deg); }
+.wall-building-d { width:clamp(250px,28vw,390px); top:59%; left:-2.5%; transform:rotate(2deg); }
+.wall-building-e { width:clamp(210px,22vw,310px); top:79%; right:1%; transform:rotate(-2deg); }
+
+/* Let the wall drawings softly show through the editorial surfaces */
+.grammar-hero,.feature-hero,.dk-hero {
+  background:linear-gradient(118deg,rgba(239,245,238,.84),rgba(250,252,249,.78) 55%,rgba(226,237,225,.82)) !important;
+}
+.grammar-route,.grammar-catalog {
+  background-color:rgba(239,245,238,.78) !important;
+}
+.grammar-card,.grammar-card:nth-child(n) {
+  background:rgba(250,252,249,.84) !important;
+}
+.feature-panel {
+  background:rgba(250,252,249,.82) !important;
+}
+@media(max-width:900px) {
+  .wall-building { opacity:.09; }
+  .wall-building-a { width:280px; right:-105px; }
+  .wall-building-b { width:230px; left:-100px; }
+  .wall-building-c { width:320px; right:-120px; }
+  .wall-building-d { width:260px; left:-100px; }
+  .wall-building-e { width:220px; right:-80px; }
+}
+@media(max-width:650px) {
+  .wall-building { opacity:.075; }
+  .wall-building-a { top:1%; }
+  .wall-building-b { top:20%; }
+  .wall-building-c { top:40%; }
+  .wall-building-d { top:60%; }
+  .wall-building-e { top:80%; }
+}
