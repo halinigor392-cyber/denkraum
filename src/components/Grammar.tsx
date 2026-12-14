@@ -119,7 +119,7 @@ export default function Grammar() {
           LEARNING / ENGLISH
         </span>
 
-        <h2>Грамматика</h2>
+        <h1>Грамматика</h1>
 
         <p>
           Последовательная программа изучения английской грамматики
