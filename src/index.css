@@ -2763,3 +2763,51 @@ th { background: #eaf0e6; }
     transform: none;
   }
 }
+
+
+/* WORDMARK HOVER — a quiet editorial response to pointer movement */
+.denkraum-header .header-brand-name {
+  position: relative;
+  display: inline-block;
+  width: auto;
+  transition:
+    color .45s ease,
+    letter-spacing .55s cubic-bezier(.2,.7,.2,1),
+    transform .55s cubic-bezier(.2,.7,.2,1),
+    text-shadow .45s ease;
+}
+.denkraum-header .header-brand-name::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  bottom: -7px;
+  width: 0;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(82,108,89,0), rgba(82,108,89,.72), rgba(82,108,89,0));
+  transition: width .55s cubic-bezier(.2,.7,.2,1);
+}
+.denkraum-header .header-brand-copy small {
+  transition: color .45s ease, letter-spacing .55s ease, opacity .45s ease, transform .55s ease;
+}
+.denkraum-header .header-brand:hover .header-brand-name {
+  color: #304d39;
+  letter-spacing: clamp(5px, .78vw, 11px);
+  transform: translateY(-2px);
+  text-shadow: 0 5px 18px rgba(72,103,79,.16);
+}
+.denkraum-header .header-brand:hover .header-brand-name::after {
+  width: 78%;
+}
+.denkraum-header .header-brand:hover .header-brand-copy small {
+  color: #647d69;
+  letter-spacing: clamp(3px, .5vw, 6px);
+  opacity: 1;
+  transform: translateY(2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .denkraum-header .header-brand-name,
+  .denkraum-header .header-brand-name::after,
+  .denkraum-header .header-brand-copy small {
+    transition: none;
+  }
+}
