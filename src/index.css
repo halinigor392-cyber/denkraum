@@ -1730,3 +1730,6 @@ input:focus, textarea:focus, select:focus {
     transition-duration: .01ms !important;
   }
 }
+
+/* Use one shared navigation across every page. */
+.main-layout .dk-header { display: none; }
