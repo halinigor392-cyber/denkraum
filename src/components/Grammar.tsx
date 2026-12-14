@@ -159,7 +159,9 @@ export default function Grammar() {
         </div>
       </section>
 
-      <section className="grammar-route" aria-label="Маршрут обучения">
+      <nav className="grammar-contents" aria-label="Оглавление грамматики"><a href="#grammar-route"><span>01</span> Маршрут обучения</a><a href="#grammar-catalog"><span>02</span> Учебная программа</a><a href="#grammar-catalog"><span>03</span> Поиск и выбор темы</a></nav>
+
+      <section className="grammar-route" id="grammar-route" aria-label="Маршрут обучения">
         <div className="grammar-route-intro">
           <span>ТВОЙ МАРШРУТ</span>
           <strong>От A1 до C2</strong>
@@ -174,7 +176,7 @@ export default function Grammar() {
         </div>
       </section>
 
-      <section className="grammar-catalog">
+      <section className="grammar-catalog" id="grammar-catalog">
         <div className="grammar-catalog-heading">
           <div>
             <h3>Учебная программа</h3>
