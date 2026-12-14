@@ -183,85 +183,119 @@ export default function App() {
             {activePage === 'grammar' && <Grammar />}
 
             {activePage === 'vocabulary' && (
-              <div className="dashboard-content feature-page">
+              <div className="dashboard-content feature-page vocabulary-page">
                 <section className="feature-hero">
-                  <span className="grammar-eyebrow">LEARNING / ENGLISH</span>
+                  <span className="grammar-eyebrow">LEXICON / COLLECTIONS</span>
                   <h1>Словарь<span>.</span></h1>
-                  <p>Персональная библиотека английской лексики: слова, выражения, произношение и контекст.</p>
+                  <p>Собирай точные слова, замечай оттенки значений и превращай новую лексику в естественную часть своей речи.</p>
                   <nav className="feature-contents" aria-label="Оглавление словаря">
-                    <a href="#vocabulary-library"><span>01</span> Моя библиотека</a>
-                    <a href="#vocabulary-review"><span>02</span> Повторение</a>
-                    <a href="#vocabulary-themes"><span>03</span> Тематические подборки</a>
+                    <a href="#vocabulary-daily"><span>01</span> Слово дня</a>
+                    <a href="#vocabulary-library"><span>02</span> Моя библиотека</a>
+                    <a href="#vocabulary-themes"><span>03</span> Тематические коллекции</a>
+                    <a href="#vocabulary-method"><span>04</span> Как учить слова</a>
                   </nav>
+                  <div className="feature-hero-foot"><span>BUILD YOUR VOCABULARY</span><span>WORDS · MEANING · CONTEXT</span></div>
+                </section>
+                <section className="feature-work-section vocabulary-daily" id="vocabulary-daily">
+                  <div className="feature-section-heading"><span>01 / WORD OF THE DAY</span><h2>Одно слово. Несколько оттенков.</h2><p>Изучай лексику не изолированно, а вместе с контекстом и примерами.</p></div>
+                  <article className="vocabulary-word-feature">
+                    <div className="vocabulary-word-main"><span className="feature-status">B2 · ADJECTIVE</span><h3>Subtle</h3><span className="vocabulary-phonetic">/ˈsʌt.əl/</span><p className="vocabulary-translation">тонкий · едва заметный · изысканный</p><p>Not obvious or easy to notice; expressed in a delicate way.</p><blockquote>There is a subtle difference between being confident and being arrogant.</blockquote></div>
+                    <div className="vocabulary-word-aside"><span className="vocabulary-aside-mark">Aa</span><span>IN CONTEXT</span><strong>subtle change</strong><strong>subtle sense of humour</strong><strong>subtle distinction</strong></div>
+                  </article>
                 </section>
                 <section className="feature-work-section" id="vocabulary-library">
-                  <div className="feature-section-heading"><span>01 / LIBRARY</span><h2>Моя библиотека</h2><p>Слова и выражения, которые ты добавляешь в свой активный словарь.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">Следующий этап разработки</span><h3>Словарная библиотека</h3><p>Здесь появятся карточки с тематическими иллюстрациями, транскрипцией, переводом и примерами.</p></div><span className="feature-panel-mark">Aa</span></div>
-                </section>
-                <section className="feature-work-section" id="vocabulary-review">
-                  <div className="feature-section-heading"><span>02 / REVIEW</span><h2>Повторение</h2><p>Возвращайся к словам, чтобы закреплять их в памяти.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">В разработке</span><h3>Интервальное повторение</h3><p>Система будет подбирать слова для повторения с учётом твоих ответов.</p></div><span className="feature-panel-mark">↻</span></div>
+                  <div className="feature-section-heading"><span>02 / PERSONAL LIBRARY</span><h2>Твоя библиотека</h2><p>Организуй слова по уровню, теме и личным учебным целям.</p></div>
+                  <div className="vocabulary-library-layout">
+                    <div className="vocabulary-library-intro"><span className="vocabulary-library-symbol">✳</span><h3>Words worth keeping.</h3><p>В библиотеке будут храниться новые слова, транскрипции, переводы, примеры и заметки. Каждое слово можно будет отметить как знакомое или отправить на повторение.</p><a href="#vocabulary-method">Принцип изучения <span>↗</span></a></div>
+                    <div className="vocabulary-sample-list">
+                      <article><span>B1</span><div><strong>Reliable</strong><small>/rɪˈlaɪ.ə.bəl/ · надёжный</small></div><em>ADJECTIVE</em></article>
+                      <article><span>B2</span><div><strong>Overwhelming</strong><small>/ˌəʊ.vəˈwel.mɪŋ/ · подавляющий</small></div><em>ADJECTIVE</em></article>
+                      <article><span>C1</span><div><strong>To reinforce</strong><small>/ˌriː.ɪnˈfɔːs/ · укреплять</small></div><em>VERB</em></article>
+                    </div>
+                  </div>
                 </section>
                 <section className="feature-work-section" id="vocabulary-themes">
-                  <div className="feature-section-heading"><span>03 / COLLECTIONS</span><h2>Тематические подборки</h2><p>Лексика по темам, ситуациям и уровням CEFR.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">В разработке</span><h3>Подборки по интересам</h3><p>От повседневного общения до академической и профессиональной лексики.</p></div><span className="feature-panel-mark">✳</span></div>
+                  <div className="feature-section-heading"><span>03 / THEMATIC COLLECTIONS</span><h2>Исследуй язык по темам.</h2><p>Подборки помогают запоминать лексику смысловыми группами.</p></div>
+                  <div className="feature-skill-grid vocabulary-collections">
+                    <article><span>01 / EVERYDAY</span><h3>Everyday life</h3><p>Повседневные ситуации, общение, привычки и бытовые дела.</p><small>A1 — B2 · 12 COLLECTIONS</small></article>
+                    <article><span>02 / IDEAS</span><h3>Ideas & opinions</h3><p>Аргументация, дискуссии, согласие и несогласие.</p><small>B1 — C1 · 8 COLLECTIONS</small></article>
+                    <article><span>03 / TRAVEL</span><h3>Travel & places</h3><p>Города, маршруты, культура и впечатления от путешествий.</p><small>A2 — C1 · 9 COLLECTIONS</small></article>
+                    <article><span>04 / ACADEMIC</span><h3>Academic English</h3><p>Точная лексика для эссе, исследований и сложных текстов.</p><small>B2 — C2 · 10 COLLECTIONS</small></article>
+                  </div>
+                </section>
+                <section className="feature-work-section" id="vocabulary-method">
+                  <div className="feature-section-heading"><span>04 / LEARNING METHOD</span><h2>Запоминать — значит использовать.</h2><p>Повторение, ассоциации и собственные примеры помогают перевести слова в активный запас.</p></div>
+                  <div className="vocabulary-method-row"><div><span>01</span><strong>Notice</strong><p>Заметь новое слово в тексте или разговоре.</p></div><div><span>02</span><strong>Understand</strong><p>Разбери значение, произношение и контекст.</p></div><div><span>03</span><strong>Use</strong><p>Составь собственный пример и используй слово.</p></div><div><span>04</span><strong>Review</strong><p>Вернись к слову через интервалы.</p></div></div>
                 </section>
               </div>
             )}
 
             {activePage === 'practice' && (
-              <div className="dashboard-content feature-page">
+              <div className="dashboard-content feature-page practice-page">
                 <section className="feature-hero">
-                  <span className="grammar-eyebrow">LEARNING / ENGLISH</span>
+                  <span className="grammar-eyebrow">ACTIVE LEARNING / TRAINING</span>
                   <h1>Практика<span>.</span></h1>
-                  <p>Применяй знания на практике и постепенно развивай все языковые навыки.</p>
+                  <p>Язык становится твоим, когда ты используешь его. Читай, слушай, пиши и говори — регулярно и осознанно.</p>
                   <nav className="feature-contents" aria-label="Оглавление практики">
-                    <a href="#practice-training"><span>01</span> Тренировка</a>
-                    <a href="#practice-skills"><span>02</span> Языковые навыки</a>
-                    <a href="#practice-history"><span>03</span> Последние занятия</a>
+                    <a href="#practice-skills"><span>01</span> Четыре навыка</a>
+                    <a href="#practice-formats"><span>02</span> Форматы занятий</a>
+                    <a href="#practice-session"><span>03</span> Структура тренировки</a>
+                    <a href="#practice-feedback"><span>04</span> Обратная связь</a>
                   </nav>
-                </section>
-                <section className="feature-work-section" id="practice-training">
-                  <div className="feature-section-heading"><span>01 / TRAINING</span><h2>Тренировка</h2><p>Выбирай формат занятия и закрепляй материал.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">Следующий этап разработки</span><h3>Тренажёр упражнений</h3><p>Здесь будут задания с проверкой ответов, объяснениями и персональными рекомендациями.</p></div><span className="feature-panel-mark">01</span></div>
+                  <div className="feature-hero-foot"><span>LEARN BY DOING</span><span>READ · LISTEN · WRITE · SPEAK</span></div>
                 </section>
                 <section className="feature-work-section" id="practice-skills">
-                  <div className="feature-section-heading"><span>02 / SKILLS</span><h2>Языковые навыки</h2><p>Чтение, аудирование, письмо и разговорная речь.</p></div>
-                  <div className="feature-skill-grid"><article><span>READING</span><h3>Чтение</h3><p>Работа с текстами и пониманием смысла.</p></article><article><span>LISTENING</span><h3>Аудирование</h3><p>Понимание речи на слух и деталей.</p></article><article><span>WRITING</span><h3>Письмо</h3><p>Построение ясных и точных текстов.</p></article><article><span>SPEAKING</span><h3>Говорение</h3><p>Свободное выражение мыслей.</p></article></div>
+                  <div className="feature-section-heading"><span>01 / THE FOUR SKILLS</span><h2>Четыре стороны владения языком.</h2><p>Каждый навык развивается отдельно, но работает вместе с остальными.</p></div>
+                  <div className="practice-skill-list">
+                    <article><span className="practice-skill-number">01</span><div><small>INPUT / TEXT</small><h3>Reading</h3><p>Работа с короткими текстами, статьями и сложными материалами. Поиск главной мысли, деталей и позиции автора.</p><a href="#practice-formats">Explore reading <span>↗</span></a></div><span className="practice-glyph">R</span></article>
+                    <article><span className="practice-skill-number">02</span><div><small>INPUT / AUDIO</small><h3>Listening</h3><p>Понимание естественной речи, акцентов, интонации и деталей. Постепенный переход к более сложным аудиоматериалам.</p><a href="#practice-formats">Explore listening <span>↗</span></a></div><span className="practice-glyph">L</span></article>
+                    <article><span className="practice-skill-number">03</span><div><small>OUTPUT / TEXT</small><h3>Writing</h3><p>Предложения, сообщения, эссе и аргументированные тексты с разбором структуры и точности языка.</p><a href="#practice-formats">Explore writing <span>↗</span></a></div><span className="practice-glyph">W</span></article>
+                    <article><span className="practice-skill-number">04</span><div><small>OUTPUT / SPEECH</small><h3>Speaking</h3><p>Ответы на вопросы, монологи и диалоги. Работа над беглостью, словарём и ясностью выражения мыслей.</p><a href="#practice-formats">Explore speaking <span>↗</span></a></div><span className="practice-glyph">S</span></article>
+                  </div>
                 </section>
-                <section className="feature-work-section" id="practice-history">
-                  <div className="feature-section-heading"><span>03 / HISTORY</span><h2>Последние занятия</h2><p>Возвращайся к пройденным упражнениям и разбирай ошибки.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">В разработке</span><h3>История тренировок</h3><p>Результаты, правильные ответы и рекомендации будут сохраняться здесь.</p></div><span className="feature-panel-mark">↗</span></div>
+                <section className="feature-work-section" id="practice-formats">
+                  <div className="feature-section-heading"><span>02 / EXERCISE FORMATS</span><h2>Разные способы тренироваться.</h2><p>Чередуй форматы, чтобы знания не оставались только теорией.</p></div>
+                  <div className="feature-skill-grid practice-formats"><article><span>GRAMMAR IN USE</span><h3>Грамматика в контексте</h3><p>Выбирай конструкцию и используй её в реальных предложениях.</p></article><article><span>VOCABULARY</span><h3>Активная лексика</h3><p>Подбирай точные слова, синонимы и устойчивые выражения.</p></article><article><span>COMPREHENSION</span><h3>Понимание смысла</h3><p>Работай с текстом или аудио, находи аргументы и детали.</p></article><article><span>PRODUCTION</span><h3>Своя мысль</h3><p>Формулируй идеи письменно и устно, а затем улучшай ответ.</p></article></div>
+                </section>
+                <section className="feature-work-section" id="practice-session">
+                  <div className="feature-section-heading"><span>03 / A STUDY SESSION</span><h2>Одна тренировка — ясная цель.</h2><p>Небольшая последовательность помогает заниматься осмысленно.</p></div>
+                  <div className="practice-session-flow"><div><span>01 · WARM UP</span><strong>Вспомни</strong><p>Коротко повтори знакомый материал.</p></div><i>→</i><div><span>02 · FOCUS</span><strong>Изучи</strong><p>Разберись с одной конкретной задачей.</p></div><i>→</i><div><span>03 · APPLY</span><strong>Примени</strong><p>Используй знания в новом контексте.</p></div><i>→</i><div><span>04 · REFLECT</span><strong>Закрепи</strong><p>Разбери ошибки и выбери следующий шаг.</p></div></div>
+                </section>
+                <section className="feature-work-section" id="practice-feedback">
+                  <div className="feature-section-heading"><span>04 / FEEDBACK</span><h2>Понимай не только результат.</h2><p>Полезная обратная связь объясняет, что уже получается и над чем работать дальше.</p></div>
+                  <div className="practice-feedback-panel"><span className="feature-status">FEEDBACK PRINCIPLES</span><h3>Score is only the beginning.</h3><div className="practice-feedback-grid"><div><strong>Результат</strong><p>Баллы и критерии выполнения.</p></div><div><strong>Разбор</strong><p>Правильный вариант и объяснение.</p></div><div><strong>Рекомендации</strong><p>Конкретные шаги для улучшения.</p></div></div></div>
                 </section>
               </div>
             )}
 
             {activePage === 'progress' && (
-              <div className="dashboard-content feature-page">
+              <div className="dashboard-content feature-page progress-page">
                 <section className="feature-hero">
-                  <span className="grammar-eyebrow">LEARNING / ANALYTICS</span>
+                  <span className="grammar-eyebrow">LEARNING / REFLECTION</span>
                   <h1>Мой прогресс<span>.</span></h1>
-                  <p>История обучения, результаты занятий и динамика освоения английского языка.</p>
+                  <p>Не просто цифры, а ясное понимание того, что уже освоено и куда двигаться дальше.</p>
                   <nav className="feature-contents" aria-label="Оглавление прогресса">
                     <a href="#progress-overview"><span>01</span> Обзор</a>
-                    <a href="#progress-skills"><span>02</span> Навыки</a>
-                    <a href="#progress-activity"><span>03</span> Активность</a>
+                    <a href="#progress-map"><span>02</span> Карта навыков</a>
+                    <a href="#progress-principles"><span>03</span> Принципы роста</a>
                   </nav>
+                  <div className="feature-hero-foot"><span>SMALL STEPS ADD UP</span><span>REFLECT · IMPROVE · CONTINUE</span></div>
                 </section>
                 <section className="feature-work-section" id="progress-overview">
-                  <div className="feature-section-heading"><span>01 / OVERVIEW</span><h2>Обзор обучения</h2><p>Общая картина твоего движения к следующему уровню.</p></div>
-                  <div className="feature-stat-grid"><article><span>УРОВЕНЬ</span><strong>—</strong><small>Будет рассчитан по результатам обучения</small></article><article><span>ЗАВЕРШЕНО УРОКОВ</span><strong>0</strong><small>Здесь появится история завершения</small></article><article><span>ВРЕМЯ ОБУЧЕНИЯ</span><strong>—</strong><small>Учёт времени занятий</small></article></div>
+                  <div className="feature-section-heading"><span>01 / OVERVIEW</span><h2>Твой путь складывается из шагов.</h2><p>Здесь будут отображаться только реальные результаты, сохранённые в твоём аккаунте.</p></div>
+                  <div className="feature-stat-grid"><article><span>ТЕКУЩИЙ УРОВЕНЬ</span><strong>—</strong><small>Определится по результатам обучения</small></article><article><span>ЗАВЕРШЁННЫЕ ТЕМЫ</span><strong>—</strong><small>Появятся после прохождения уроков</small></article><article><span>УЧЕБНЫЕ СЕССИИ</span><strong>—</strong><small>Счётчик подключим к истории занятий</small></article></div>
                 </section>
-                <section className="feature-work-section" id="progress-skills">
-                  <div className="feature-section-heading"><span>02 / SKILLS</span><h2>Карта навыков</h2><p>Сильные стороны и направления, которым стоит уделить внимание.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">В разработке</span><h3>Баланс языковых навыков</h3><p>Отдельная аналитика грамматики, словарного запаса, чтения, аудирования, письма и говорения.</p></div><span className="feature-panel-mark">✳</span></div>
+                <section className="feature-work-section" id="progress-map">
+                  <div className="feature-section-heading"><span>02 / SKILL MAP</span><h2>Шесть направлений развития.</h2><p>Полная картина владения языком включает знания и умение применять их.</p></div>
+                  <div className="progress-skill-map"><div><span>01</span><strong>Grammar</strong><small>Точность и структура</small></div><div><span>02</span><strong>Vocabulary</strong><small>Объём и уместность слов</small></div><div><span>03</span><strong>Reading</strong><small>Понимание письменной речи</small></div><div><span>04</span><strong>Listening</strong><small>Понимание на слух</small></div><div><span>05</span><strong>Writing</strong><small>Ясность и организация текста</small></div><div><span>06</span><strong>Speaking</strong><small>Беглость и выражение мыслей</small></div></div>
                 </section>
-                <section className="feature-work-section" id="progress-activity">
-                  <div className="feature-section-heading"><span>03 / ACTIVITY</span><h2>История активности</h2><p>Твои занятия, результаты и возвращение к сложным темам.</p></div>
-                  <div className="feature-panel feature-empty-panel"><div><span className="feature-status">В разработке</span><h3>Календарь занятий</h3><p>История учебной активности и динамика регулярности.</p></div><span className="feature-panel-mark">↗</span></div>
+                <section className="feature-work-section" id="progress-principles">
+                  <div className="feature-section-heading"><span>03 / REFLECTION</span><h2>Рост становится заметным.</h2><p>Регулярно возвращайся к сложным темам и отмечай, что стало легче.</p></div>
+                  <div className="progress-reflection"><div><span>01 / CONSISTENCY</span><h3>Регулярность</h3><p>Короткие занятия помогают сохранять контакт с языком.</p></div><div><span>02 / MASTERY</span><h3>Осознанность</h3><p>Разбирай причины ошибок, а не только смотри на баллы.</p></div><div><span>03 / MOMENTUM</span><h3>Движение вперёд</h3><p>Возвращайся к пройденному и постепенно повышай сложность.</p></div></div>
                 </section>
               </div>
             )}
+
           </>
         )}
       </main>
