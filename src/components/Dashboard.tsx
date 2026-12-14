@@ -95,7 +95,7 @@ const styles = `
 `
 
 
-export default function Dashboard({ user, onNavigate }: DashboardProps) {
+export default function Dashboard({ onNavigate }: DashboardProps) {
   const [programs, setPrograms] = useState<LearningProgram[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
