@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import './StudyLab.css'
+import { filterWords } from '../lib/studyAlgorithms.mjs'
 
 type Word = { id: number; level: string; word: string; phonetic: string; translation: string; meaning: string; example: string; category: string }
 const words: Word[] = [
@@ -37,7 +38,7 @@ export default function StudyLab({ mode }: { mode: 'vocabulary' | 'practice' }) 
   const [score, setScore] = useState(0)
   const [completed, setCompleted] = useState(false)
   const [session, setSession] = useState(0)
-  const filtered = useMemo(() => words.filter(w => (level === 'ALL' || w.level === level) && (!showSaved || favourites.includes(w.id))), [level, showSaved, favourites])
+  const filtered = useMemo(() => filterWords(words, level, favourites, showSaved), [level, showSaved, favourites])
   const word = filtered[index % Math.max(filtered.length, 1)]
   const q = questions[questionIndex]
   const progress = completed ? 100 : Math.round((questionIndex / questions.length) * 100)
