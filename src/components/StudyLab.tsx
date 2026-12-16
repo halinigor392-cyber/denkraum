@@ -37,7 +37,6 @@ export default function StudyLab({ mode }: { mode: 'vocabulary' | 'practice' }) 
   const [questionIndex, setQuestionIndex] = useState(0)
   const [score, setScore] = useState(0)
   const [completed, setCompleted] = useState(false)
-  const [session, setSession] = useState(0)
   const filtered = useMemo(() => filterWords(words, level, favourites, showSaved), [level, showSaved, favourites])
   const word = filtered[index % Math.max(filtered.length, 1)]
   const q = questions[questionIndex]
@@ -45,7 +44,7 @@ export default function StudyLab({ mode }: { mode: 'vocabulary' | 'practice' }) 
   function toggleFavourite() { if (!word) return; const next = favourites.includes(word.id) ? favourites.filter(id => id !== word.id) : [...favourites, word.id]; setFavourites(next); try { localStorage.setItem('denkraum-favourites', JSON.stringify(next)) } catch { /* storage may be disabled */ } }
   function nextCard() { setFlipped(false); setIndex(i => (i + 1) % Math.max(filtered.length, 1)) }
   function choose(i: number) { if (answer !== null) return; setAnswer(i); if (i === q.answer) setScore(s => s + 1) }
-  function nextQuestion() { if (questionIndex === questions.length - 1) { setCompleted(true); setSession(s => s + 1) } else { setQuestionIndex(i => i + 1); setAnswer(null) } }
+  function nextQuestion() { if (questionIndex === questions.length - 1) { setCompleted(true) } else { setQuestionIndex(i => i + 1); setAnswer(null) } }
   function restart() { setQuestionIndex(0); setAnswer(null); setScore(0); setCompleted(false) }
   if (mode === 'vocabulary') return <div className="dashboard-content study-lab">
     <header className="study-heading"><span className="grammar-eyebrow">LEXICON / ACTIVE RECALL</span><h1>Словарь<span>.</span></h1><p>Карточки, контекст и интервальное повторение — от первых слов до продвинутой лексики.</p></header>
