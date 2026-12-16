@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import './StudyLab.css'
 import { filterWords } from '../lib/studyAlgorithms.mjs'
+import { recordQuizResult, recordWordReview } from '../lib/studyProgress.mjs'
 
 type Word = { id: number; level: string; word: string; phonetic: string; translation: string; meaning: string; example: string; category: string }
 const words: Word[] = [
@@ -42,9 +43,9 @@ export default function StudyLab({ mode }: { mode: 'vocabulary' | 'practice' }) 
   const q = questions[questionIndex]
   const progress = completed ? 100 : Math.round((questionIndex / questions.length) * 100)
   function toggleFavourite() { if (!word) return; const next = favourites.includes(word.id) ? favourites.filter(id => id !== word.id) : [...favourites, word.id]; setFavourites(next); try { localStorage.setItem('denkraum-favourites', JSON.stringify(next)) } catch { /* storage may be disabled */ } }
-  function nextCard() { setFlipped(false); setIndex(i => (i + 1) % Math.max(filtered.length, 1)) }
+  function nextCard() { if (word) recordWordReview(); setFlipped(false); setIndex(i => (i + 1) % Math.max(filtered.length, 1)) }
   function choose(i: number) { if (answer !== null) return; setAnswer(i); if (i === q.answer) setScore(s => s + 1) }
-  function nextQuestion() { if (questionIndex === questions.length - 1) { setCompleted(true) } else { setQuestionIndex(i => i + 1); setAnswer(null) } }
+  function nextQuestion() { if (questionIndex === questions.length - 1) { recordQuizResult(score, questions.length); setCompleted(true) } else { setQuestionIndex(i => i + 1); setAnswer(null) } }
   function restart() { setQuestionIndex(0); setAnswer(null); setScore(0); setCompleted(false) }
   if (mode === 'vocabulary') return <div className="dashboard-content study-lab">
     <header className="study-heading"><span className="grammar-eyebrow">LEXICON / ACTIVE RECALL</span><h1>Словарь<span>.</span></h1><p>Карточки, контекст и интервальное повторение — от первых слов до продвинутой лексики.</p></header>
