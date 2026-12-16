@@ -29,6 +29,8 @@ export default function Grammar() {
   const [expandedTopic, setExpandedTopic] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
+  const [practiceDraft, setPracticeDraft] = useState<Record<string, string>>({})
+  const [showPracticeHint, setShowPracticeHint] = useState<string | null>(null)
 
   useEffect(() => {
     let cancelled = false
@@ -304,10 +306,18 @@ export default function Grammar() {
                         </div>
                       )}
 
+                      <div className="grammar-theory-note">
+                        <span className="grammar-detail-label">HOW TO MASTER THIS TOPIC</span>
+                        <p>Сначала найди эту конструкцию в примере, затем объясни её своими словами. Попробуй составить собственное предложение и проверь, соответствует ли оно структуре.</p>
+                      </div>
+                      <div className="grammar-mini-practice">
+                        <label htmlFor={`grammar-practice-${topic.id}`}>Твоё предложение на английском</label>
+                        <textarea id={`grammar-practice-${topic.id}`} value={practiceDraft[topic.id] ?? ''} onChange={(event) => setPracticeDraft(current => ({ ...current, [topic.id]: event.target.value }))} placeholder="Write your own example..." rows={3} />
+                        <button type="button" disabled={!practiceDraft[topic.id]?.trim()} onClick={() => setShowPracticeHint(showPracticeHint === topic.id ? null : topic.id)}>{showPracticeHint === topic.id ? 'Скрыть подсказку' : 'Проверить себя'}</button>
+                        {showPracticeHint === topic.id && <p className="grammar-practice-hint">Проверь: использована ли нужная форма? Сохраняется ли порядок слов? Передаёт ли предложение именно тот смысл, который описан в правиле? Это учебная самопроверка, а не автоматическая оценка ответа.</p>}
+                      </div>
                       <span className="grammar-detail-level">
-                        {topic.cefr_level
-                          ? levelDescriptions[topic.cefr_level]
-                          : 'Уровень не указан'}
+                        {topic.cefr_level ? levelDescriptions[topic.cefr_level] : 'Уровень не указан'}
                       </span>
                     </div>
                   )}
