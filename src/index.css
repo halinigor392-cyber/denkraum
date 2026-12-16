@@ -4102,3 +4102,15 @@ body { color:#26372d !important; background:#f8faf7 !important; }
  .wall-building-f { width:220px; left:-95px; }
  .wall-building-g { width:170px; right:-50px; }
 }
+
+
+/* Guided grammar practice */
+.grammar-theory-note{margin-top:22px;padding:18px 20px;background:rgba(255,255,255,.48);border-left:2px solid var(--caramel)}
+.grammar-theory-note p,.grammar-practice-hint{font-size:13px;line-height:1.75;color:var(--muted);margin:10px 0 0}
+.grammar-mini-practice{display:grid;gap:10px;margin:22px 0;padding-top:18px;border-top:1px solid var(--line)}
+.grammar-mini-practice label{font-size:11px;font-weight:700;letter-spacing:.04em}
+.grammar-mini-practice textarea{width:100%;resize:vertical;min-height:84px;padding:13px 15px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--ink);font:13px/1.6 'DM Sans',sans-serif}
+.grammar-mini-practice textarea:focus{outline:2px solid var(--caramel);outline-offset:2px}
+.grammar-mini-practice button{justify-self:start;padding:10px 16px;border:1px solid var(--espresso);background:var(--espresso);color:var(--paper);font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.grammar-mini-practice button:disabled{opacity:.4;cursor:not-allowed}
+.grammar-practice-hint{padding:12px 14px;background:#edf3eb;border-left:2px solid #64816a}
